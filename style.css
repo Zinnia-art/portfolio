@@ -1,0 +1,1199 @@
+/* --- THEME VARIABLES --- */
+:root {
+    --royal-purple: #8841da;
+    --deep-plum: #590a74;
+    --sage-green: #b7d888;
+    --midnight: #0a010d;
+    --cream: #f4f1de;
+    --lavender-muted: #9b8aa1;
+
+    /* Optimized for your 300x300 logo */
+    --logo-size: 150px;
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- THE DIGITAL LENS CURSOR --- */
+
+/* Hide the default mouse cursor across the whole site */
+html, body {
+    cursor: none !important;
+}
+
+/* Ensure links and buttons still show "intent" by changing the cursor slightly */
+a, button, .project-card, .img-portal {
+    cursor: none !important;
+}
+
+.cursor-dot, .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999; /* Always on top of everything */
+    pointer-events: none; /* Mouse can still click 'through' these */
+    transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s;
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--sage-green);
+    box-shadow: 0 0 10px var(--sage-green);
+}
+
+.cursor-outline {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--sage-green);
+    opacity: 0.5;
+}
+
+/* --- INTERACTION STATES (Hovering) --- */
+
+/* When hovering over a link or card, the lens expands and glows */
+body.cursor-hover .cursor-outline {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(183, 216, 136, 0.1);
+    border-color: var(--cream);
+    opacity: 0.8;
+}
+
+body.cursor-hover .cursor-dot {
+    background-color: var(--cream);
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+
+
+
+
+/* --- FLOATING DIGITAL SEEDS --- */
+/* --- THE FINAL POLLEN FIELD (Consolidated & Neon) --- */
+.pollen-field {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 150vh; /* Extra height to prevent the bottom from showing when scrolling */
+
+    /* High z-index to stay above blooms and grid, but below the butterfly (z-index: 5) */
+    z-index: 4;
+    pointer-events: none;
+
+    /* Glowing Neon Seeds */
+    background-image: radial-gradient(var(--sage-green) 2px, transparent 2px);
+    background-size: 100px 100px;
+    opacity: 0.4;
+    filter: drop-shadow(0 0 5px var(--sage-green));
+
+    /* JavaScript Scroll Connection */
+    transform: translateY(calc(var(--scroll-pos, 0) * -0.3px));
+
+    /* Combined Animations: Floating + Flickering */
+    animation:
+        floatingSeeds 80s linear infinite,
+        pollenFlicker 6s ease-in-out infinite alternate;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes floatingSeeds {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+@keyframes pollenFlicker {
+    0% { opacity: 0.2; filter: drop-shadow(0 0 2px var(--sage-green)); }
+    100% { opacity: 0.5; filter: drop-shadow(0 0 10px var(--sage-green)); }
+}
+
+
+/* --- THE TITAN SCOUT (Fast 0.4s Entry) --- */
+.scout-bee {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+
+    /* 0.4s Delay: She arrives almost immediately now */
+    animation: steering-patrol 60s ease-in-out infinite 0.4s;
+
+    filter:
+        drop-shadow(0 0 10px var(--sage-green))
+        drop-shadow(0 0 40px rgba(183, 216, 136, 0.5));
+}
+
+/* Wing Flicker Logic */
+.wing-vibration { position: relative; width: 100%; height: 100%; }
+.wing { position: absolute; width: 100%; opacity: 0; animation: flap-flicker 0.1s steps(1) infinite; }
+.frame-a { animation-delay: 0s; }
+.frame-b { animation-delay: 0.05s; }
+
+@keyframes steering-patrol {
+    0% { top: 10%; left: -30%; transform: rotate(130deg); opacity: 0; }
+    5% { opacity: 1; } /* Fading in as she enters */
+    25% { top: 70%; left: 40%; transform: rotate(100deg); }
+    48% { top: 20%; left: 130%; transform: rotate(45deg); opacity: 1; }
+    50% { top: 20%; left: 130%; transform: rotate(270deg); opacity: 0; }
+    75% { top: 15%; left: 30%; transform: rotate(280deg); opacity: 1; }
+    98% { opacity: 1; }
+    100% { top: 10%; left: -30%; transform: rotate(130deg); opacity: 0; }
+}
+
+@keyframes flap-flicker { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+
+
+
+
+/* --- BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--midnight);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+.hud-corners .corner {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--lavender-muted);
+    opacity: 0.3;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.top-left { top: 30px; left: 30px; border-right: none; border-bottom: none; }
+.top-right { top: 30px; right: 30px; border-left: none; border-bottom: none; }
+.bottom-left { bottom: 30px; left: 30px; border-right: none; border-top: none; }
+.bottom-right { bottom: 30px; right: 30px; border-left: none; border-top: none; }
+
+
+
+
+
+/* --- FUTURISTIC BACKGROUND --- */
+/* --- THE CINEMATIC GRAIN --- */
+.grid-overlay::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    /* This creates a high-end textured look */
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    filter: brightness(0.5) contrast(150%);
+    opacity: 0.04; /* Keep it VERY subtle */
+    z-index: 2;
+    pointer-events: none;
+}
+
+.bg-bloom {
+    position: fixed;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -2;
+    opacity: 0.3;
+}
+
+.top-right {
+    background: radial-gradient(circle, var(--deep-plum), transparent);
+    top: -20vw;
+    right: -10vw;
+}
+
+.bottom-left {
+    background: radial-gradient(circle, var(--royal-purple), transparent);
+    bottom: -20vw;
+    left: -10vw;
+}
+
+
+/* --- NAVIGATION & HEADER --- */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 5% 3rem;
+    position: relative;
+    z-index: 20;
+}
+
+
+
+/* --- THE STATIC TOP CENTER BRAND --- */
+
+.top-bar {
+    position: absolute; /* Changed from fixed: It stays at the top and scrolls away */
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0.8rem 0; /* Reduced padding to bring it closer to the top edge */
+    z-index: 2000;
+}
+
+.brand-pill {
+    /* Deep Dark background to contrast with the purple blooms */
+    background: rgba(10, 10, 15, 0.95);
+    padding: 0.6rem 2.5rem;
+    border-radius: 2px;
+    backdrop-filter: blur(10px);
+
+    /* REMOVED: border-bottom (the underline) */
+
+    /* Subtle shadow to lift it off the background */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+.pill-name {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 0.9rem; /* Slightly smaller for elegance */
+    letter-spacing: 0.5em; /* Even wider spacing for a 'Museum' feel */
+    text-transform: uppercase;
+    display: block;
+    line-height: 1;
+}
+
+
+
+.nav-side {
+    flex: 1;
+    display: flex;
+}
+
+.nav-side.left {
+    justify-content: flex-end;
+    padding-right: 3rem;
+}
+
+.nav-side.right {
+    justify-content: flex-start;
+    padding-left: 3rem;
+}
+
+.nav-link {
+    color: var(--lavender-muted);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    transition: var(--transition);
+    position: relative;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: var(--sage-green);
+    text-shadow: 0 0 10px var(--sage-green);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--sage-green);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* --- LOGO & PALPITAR EFFECT --- */
+
+.logo-container {
+    position: relative;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    flex-shrink: 0;
+}
+
+.main-logo {
+    width: 100%;
+    height: auto;
+    /* SLOWED: From 4s to 8s for a deep, calm breath */
+    animation: palpitar 4s infinite ease-in-out;
+}
+
+@keyframes palpitar {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 5px rgba(109, 51, 172, 0.2));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: brightness(1.2) drop-shadow(0 0 20px var(--sage-green));
+    }
+}
+
+
+/* --- THE BRANCHING SYSTEM --- */
+.branch-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- THE TRAVELLING STEM PULSE --- */
+
+.main-stem {
+    position: absolute;
+    top: -2rem;
+    bottom: 0;
+    width: 2px;
+    background: rgba(183, 216, 136, 0.2); /* Dimmer base line */
+    z-index: 1;
+}
+
+/* This is the 'Spark' that travels down */
+.main-stem {
+    position: absolute;
+    top: -2rem;
+    bottom: 0;
+    width: 2px;
+
+    /* DEFAULT GREEN: Using your signature Sage Green */
+    background: var(--sage-green);
+
+    /* A subtle 'Life Glow' so it doesn't look flat */
+    box-shadow: 0 0 10px rgba(183, 216, 136, 0.4);
+    opacity: 0.8;
+    z-index: 1;
+}
+/* Hero Section */
+.hero {
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+
+
+
+.hero-content {
+    background-color: var(--midnight);
+    padding: 3rem;
+    border-radius: 50px;
+}
+
+.hero-tag {
+    font-family: monospace;
+    color: var(--sage-green);
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    line-height: 1;
+}
+
+.accent {
+    color: var(--sage-green);
+    font-family: 'Playfair Display', serif;
+    text-transform: none;
+    font-style: italic;
+    display: block;
+}
+
+/* --- PORTFOLIO NODES (PETALS) --- */
+.portfolio {
+    width: 100%;
+    padding-bottom: 10rem;
+    position: relative;
+    z-index: 10;
+}
+
+.section-title {
+    text-align: center;
+    background: var(--midnight);
+    display: block;
+    width: fit-content;
+    margin: 0 auto 5rem;
+    padding: 10px 30px;
+    color: var(--sage-green);
+    position: relative;
+    z-index: 15;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.node-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 50%;
+    margin-bottom: 6rem;
+}
+
+.node-wrapper.left {
+    align-self: flex-start;
+    justify-content: flex-end;
+    padding-right: 80px;
+}
+
+.node-wrapper.right {
+    align-self: flex-end;
+    justify-content: flex-start;
+    padding-left: 80px;
+}
+
+.branch-line {
+    position: absolute;
+    height: 2px;
+    background: var(--sage-green);
+    box-shadow: 0 0 10px var(--sage-green);
+    z-index: 2;
+}
+
+.left .branch-line { right: 0; width: 80px; }
+.right .branch-line { left: 0; width: 80px; }
+
+/* The Project Card ("Petal") */
+.project-card {
+    /* DEFAULT STATE: Purple Background */
+    background: var(--deep-plum);
+    border: 3px solid var(--royal-purple);
+
+    padding: 2.5rem;
+    border-radius: 40px 5px 40px 5px;
+    width: 350px;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 12;
+}
+
+/* Inside text colors for default state */
+.project-card h3 {
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+}
+
+.project-card p {
+    color: var(--sage-green);
+    font-family: monospace;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+/* HOVER STATE: Green Background */
+.project-card:hover {
+    background: var(--sage-green);
+    border-color: var(--cream);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* Change text to dark purple on hover so it stays readable on the green bg */
+.project-card:hover h3 {
+    color: var(--midnight);
+}
+
+.project-card:hover p {
+    color: var(--deep-plum);
+}
+
+
+
+
+/* --- THE CLICK TO BLOOM SYSTEM --- */
+
+.project-card {
+    cursor: pointer;
+    overflow: hidden;
+    max-height: 160px; /* Collapsed Height */
+    width: 350px;
+    background: var(--deep-plum);
+    border: 3px solid var(--royal-purple);
+    padding: 2.5rem;
+    border-radius: 40px 5px 40px 5px; /* Organic Petal Shape */
+    transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                width 0.5s ease,
+                background 0.5s ease,
+                transform 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 12;
+}
+
+/* --- THE GRADIENT BLOOM (Expanded State) --- */
+
+.project-card.expanded {
+    max-height: 1600px; /* Increased to accommodate larger images */
+    width: 700px;       /* Cinematic Wide View */
+    background: linear-gradient(145deg, var(--deep-plum) 0%, #4a136a 100%);
+    border-color: var(--sage-green);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+    overflow: hidden;   /* Clips image to the petal shape */
+}
+
+/* Drawer Toggle Logic */
+.work-drawer {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    padding-top: 2rem;
+    display: none;
+}
+
+.project-card.expanded .work-drawer {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}
+
+/* --- TYPOGRAPHY & READABILITY --- */
+
+/* --- WIDE DYNAMIC STATUS TEXT --- */
+
+.project-card .status-msg {
+    display: block;
+    margin-top: 5px;
+    min-height: 1.2rem; /* Prevents layout jump */
+}
+
+/* Default State (Closed) */
+.project-card .status-msg::after {
+    content: "CLICK TO BLOOM_";
+    color: var(--sage-green);
+    font-family: 'Space Grotesk', sans-serif; /* Using your brand font */
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px; /* Makes the font feel 'wider' and techy */
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+/* Expanded State (Open) */
+.project-card.expanded .status-msg::after {
+    content: "CLICK TO CLOSE_";
+    color: var(--cream);
+    opacity: 0.7;
+    letter-spacing: 5px; /* Even wider when open */
+}
+
+/* Ensure visibility during Hover */
+.project-card:hover .status-msg::after {
+    color: var(--midnight); /* Since card turns Sage on hover when closed */
+    text-shadow: none;
+}
+
+.project-card.expanded:hover .status-msg::after {
+    color: var(--cream); /* Stays light when already expanded */
+}
+
+
+
+
+
+
+/* Titles */
+.project-card.expanded h3 {
+    color: var(--cream);
+    text-shadow: 0 0 10px rgba(140, 166, 105, 0.2);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+/* Optimized Description Text */
+.project-card.expanded p {
+    color: var(--cream);      /* High contrast for dark background */
+    opacity: 0.95;            /* Solid readability */
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;         /* Increased breathing room */
+    letter-spacing: 0.3px;
+}
+
+
+
+
+
+
+/* --- WEB DESIGN STACK --- */
+
+.web-preview-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.web-item {
+    background: rgba(0, 0, 0, 0.2); /* Darker glass for text pop */
+    border: 1px solid rgba(140, 166, 105, 0.15);
+    border-radius: 12px;
+    padding: 2.5rem;                /* Generous padding for 700px width */
+    text-align: left;
+    transition: var(--transition);
+}
+
+.web-item h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--sage-green);
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- BADGE STYLING --- */
+
+.status-badge {
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+}
+
+/* PRODUCT BADGE: Solid Purple, No Glow */
+.status-badge.product-badge {
+    background-color: var(--royal-purple);
+    color: var(--cream);
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 4px;
+    box-shadow: none;
+    border: none;
+}
+
+.status-badge.b2b-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--lavender-muted);
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* --- CINEMATIC PROJECT IMAGES --- */
+
+.preview-img {
+    /* Edge-to-edge calculation based on 2.5rem padding */
+    width: calc(100% + 5rem);
+    margin-left: -2.5rem;
+    height: auto;
+    max-height: 550px;
+    object-fit: cover;
+
+    /* Technical horizontal borders */
+    border-top: 1px solid rgba(140, 166, 105, 0.4);
+    border-bottom: 1px solid rgba(140, 166, 105, 0.4);
+
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+
+    /* Muted State */
+    filter: brightness(0.8) contrast(1.1);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.web-item:hover .preview-img {
+    filter: brightness(1.1) contrast(1) saturate(1.1);
+    transform: scale(1.02);
+}
+
+/* --- SCANNING CYBER BUTTON --- */
+
+/* --- UPDATED: GRADIENT CYBER BUTTONS --- */
+
+.cyber-btn {
+    position: relative;
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 12px 26px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 0px;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+
+    /* DEFAULT STATE: Lighter Green Gradient */
+    background: linear-gradient(90deg, #a8c285 0%, #c4d7ab 100%);
+    color: var(--midnight);
+    box-shadow: 0 4px 15px rgba(168, 194, 133, 0.2);
+}
+
+/* HOVER STATE: Flip to Black (Midnight) */
+.cyber-btn:hover {
+    background: var(--midnight);
+    color: var(--sage-green); /* Text turns Sage to stay visible */
+    border-color: var(--sage-green);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 10px rgba(140, 166, 105, 0.2);
+    transform: translateY(-2px);
+    letter-spacing: 2px; /* NO EXPANSION: Keeps the text stable */
+}
+
+
+
+/* --- THE LOCKED BUTTON (High-Visibility Standby) --- */
+
+.cyber-btn.locked {
+    /* More visible default: Solid border and clearer text */
+    background: rgba(155, 138, 161, 0.1);
+    border: 1px solid var(--lavender-muted); /* Solid, not transparent */
+    color: var(--lavender-muted);
+
+    opacity: 1; /* Full opacity so it's 100% readable */
+    cursor: not-allowed;
+    box-shadow: none;
+
+    /* Technical touch: grayscale helps it feel "offline" */
+    filter: grayscale(1);
+}
+
+.cyber-btn.locked:hover {
+    /* On hover, it "wakes up" slightly but remains locked */
+    background: rgba(155, 138, 161, 0.2);
+    border-color: var(--cream);
+    color: var(--cream);
+    filter: grayscale(0.5); /* Becomes a bit more colorful */
+
+    /* No movement or glow, to keep it feeling "heavy" and inactive */
+    transform: none;
+    box-shadow: none;
+}
+
+/* Optional: Subtle Scanline for the Launch button */
+.cyber-btn:not(.locked)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: none;
+}
+
+.cyber-btn:not(.locked):hover::before {
+    left: 100%;
+    transition: 0.6s ease-in-out;
+}
+/* LAYER DEPTH */
+.node-wrapper.left.expanded,
+.node-wrapper.right.expanded {
+    z-index: 50;
+}
+
+/* --- ILLUSTRATION GALLERY (3-COLUMN) --- */
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Upgraded to 3 columns */
+    gap: 15px;
+    margin-top: 1rem;
+}
+
+/* --- THE ART ITEM CONTAINER --- */
+.art-item {
+    display: flex;
+    flex-direction: column; /* Stacks header on top of image */
+    background: transparent;
+    border: 1px solid rgba(140, 166, 105, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+/* --- THE PERMANENT HEADER BAR --- */
+.art-header-bar {
+    background: rgba(109, 51, 172, 0.15); /* Subtle brand purple */
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(140, 166, 105, 0.2);
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: var(--sage-green);
+    letter-spacing: 2px;
+}
+
+.file-status {
+    color: var(--lavender-muted);
+    opacity: 0.7;
+    font-family: monospace;
+}
+
+/* --- THE IMAGE & HOVER EFFECTS --- */
+.img-portal {
+    position: relative;
+    display: block;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+}
+
+.art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2) brightness(0.9);
+    transition: all 0.5s ease;
+}
+
+.art-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 1, 13, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.art-hover-overlay span {
+    color: var(--sage-green);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* --- HOVER STATES --- */
+.art-item:hover {
+    border-color: var(--sage-green);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.art-item:hover .art-header-bar {
+    background: rgba(140, 166, 105, 0.1);
+    color: var(--cream);
+}
+
+.art-item:hover .art-img {
+    filter: grayscale(0) brightness(1.1);
+    transform: scale(1.05);
+}
+
+.art-item:hover .art-hover-overlay {
+    opacity: 1;
+}
+
+
+/* Unique label for Character Design items */
+.node-wrapper.left .art-header-bar {
+    border-left: 2px solid var(--sage-green); /* Adds a technical "vertical bar" */
+    background: rgba(140, 166, 105, 0.05); /* Slight sage tint */
+}
+
+
+/* --- THE TIGHTER, MISTY FLAT FOOTER --- */
+
+.root-system {
+    position: relative;
+    margin-top: 80px;
+    padding: 120px 0 100px 0;
+    background-color: var(--midnight);
+
+    /* THE CENTERING FIX: Forces all children to the middle */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    /* REPEATING THE BETTER TRANSITION:
+       4-step easing gradient + mask-image for a flat misty entry */
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(183, 216, 136, 0.15) 0%,
+            rgba(183, 216, 136, 0.08) 15%,
+            rgba(183, 216, 136, 0.02) 40%,
+            transparent 100%
+        ),
+        linear-gradient(rgba(10, 1, 13, 0.75), rgba(10, 1, 13, 0.75)),
+        url('abstract-roots.png');
+
+    background-size: cover;
+    background-position: top center;
+    border-top: 1px solid rgba(183, 216, 136, 0.1);
+
+    mask-image: linear-gradient(to bottom, transparent, black 15%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%);
+
+    z-index: 10;
+}
+
+/* THE SINGLE-LINE ROW (3 Columns) */
+.root-grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 120px; /* Space between columns */
+    max-width: 1300px;
+    margin: 60px auto 0 auto;
+    position: relative;
+    z-index: 20;
+}
+
+.root-node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px;
+    background: rgba(10, 1, 13, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(230, 235, 240, 0.30); /* Cool Silver at 15% */
+    border-radius: 2px;
+    transition: all 0.4s ease;
+}
+
+/* THE CONTACT TAG: Explicitly centered */
+.header-tag {
+    display: inline-block; /* Ensures it doesn't stretch to 100% width */
+    margin: 0 auto;        /* Safety center */
+    background: rgba(10, 1, 13, 0.9);
+    border: 1px solid var(--sage-green);
+    color: var(--sage-green);
+    padding: 15px 40px;
+    letter-spacing: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+/* HOVER EFFECT */
+.root-node:hover {
+    /* 1. BRIGHTER BACKGROUND: Adding a hint of Sage into the glass */
+    background: rgba(183, 216, 136, 0.12);
+
+    /* 2. GLOWING BORDER: Making the Sage line much more opaque */
+    border-color: rgba(183, 216, 136, 0.8);
+
+    /* 3. THE OUTER GLOW: A soft 'bloom' of Sage light */
+    box-shadow:
+        0 0 40px rgba(183, 216, 136, 0.2),
+        0 0 15px rgba(183, 216, 136, 0.1);
+
+    /* 4. INTERNAL BRIGHTNESS: Makes everything inside (text/labels) pop */
+    filter: brightness(1.2);
+
+    /* 5. MOVEMENT: A subtle lift to show it's interactive */
+    transform: translateY(-8px) scale(1.02);
+
+    /* 6. CRYSTAL CLARITY: Slightly more blur on hover */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* TYPOGRAPHY */
+.root-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--lavender-muted);
+    margin-bottom: 10px;
+}
+
+.root-data {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--cream);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.root-node:hover .root-data {
+    color: var(--sage-green);
+    opacity: 1;
+    transform: translateY(2px);
+}
+
+/* THE BOTTOM BAR: Moving the Studio Name Up */
+.footer-bottom-bar {
+    width: 100%;
+    /* CLOSING THE GAP: Reduced from 100px to 40px */
+    margin-top: 40px;
+    padding: 30px 40px;
+    border-top: 1px solid rgba(140, 166, 105, 0.1);
+    text-align: center;
+}
+
+/* Elegant styling for the name */
+.footer-bottom-bar p,
+.footer-bottom-bar span {
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 10px; /* Increased slightly for a wider, high-end feel */
+    font-size: 0.65rem;
+    color: var(--lavender-muted);
+    opacity: 0.4;
+    transition: opacity 0.5s ease;
+}
+
+.footer-bottom-bar:hover p {
+    opacity: 0.8; /* Subtle 'wake up' effect on hover */
+}
+
+/* --- 1. THE CONDITIONAL CURSOR --- */
+/* Standard mouse for Mobile/Touch */
+html, body { cursor: auto; }
+.cursor-dot, .cursor-outline { display: none; }
+
+/* "Digital Lens" for Desktop only */
+@media (hover: hover) and (pointer: fine) {
+    html, body { cursor: none !important; }
+    .cursor-dot, .cursor-outline {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        pointer-events: none;
+    }
+    .cursor-dot { width: 6px; height: 6px; background-color: var(--sage-green); box-shadow: 0 0 10px var(--sage-green); }
+    .cursor-outline { width: 30px; height: 30px; border: 1px solid var(--sage-green); opacity: 0.5; }
+}
+
+/* --- 2. THE CENTERED SPINE (Logo & Stem) --- */
+.logo-container {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.main-stem {
+    position: absolute;
+    top: -2rem;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: var(--sage-green);
+    box-shadow: 0 0 10px rgba(183, 216, 136, 0.4);
+    z-index: 1;
+}
+
+/* --- 3. THE CENTERED FOOTER ROW --- */
+.root-grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 60px auto 0 auto;
+}
+
+/* --- THE ULTIMATE MOBILE CENTERING FIX --- */
+
+@media (max-width: 850px) {
+    /* 1. Reset the Grid container */
+    .grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Forces the entire column to the middle */
+        width: 100%;
+    }
+
+    /* 2. Force the Node Wrappers to be full-width and centered */
+    .node-wrapper,
+    .node-wrapper.left,
+    .node-wrapper.right {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        justify-content: center !important;
+        align-self: center !important; /* This overrides the left/right float */
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        display: flex !important;
+    }
+
+    /* 3. The Petal (Project Card) adjustment */
+    .project-card,
+    .project-card.expanded {
+        width: 90% !important; /* Takes up most of the phone screen */
+        max-width: 450px;       /* But doesn't get too giant */
+        margin: 0 auto !important;
+        border-radius: 20px 5px 20px 5px; /* Softer organic shape for mobile */
+    }
+
+    /* 4. Hide horizontal branch lines (They look messy on mobile) */
+    .branch-line {
+        display: none !important;
+    }
+
+    /* 5. Keep the Stem in the center of the cards */
+    .main-stem {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* 6. Footer single-row fix for tiny screens */
+    .root-grid {
+        flex-direction: row !important; /* Keep it as one row */
+        gap: 10px !important;
+        padding: 0 15px !important;
+    }
+
+    .root-node {
+        padding: 15px 5px !important;
+    }
+}
